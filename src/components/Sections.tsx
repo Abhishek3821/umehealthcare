@@ -8,20 +8,6 @@ import { Spot, type SpotName } from "./art/Spot";
 import { Compare } from "./Compare";
 import { Reveal } from "./Reveal";
 
-export function PageHead({ title, art, children }: { title: string; art?: React.ReactNode; children?: React.ReactNode }) {
-  return (
-    <div className="on-dark overflow-hidden bg-green text-white">
-      <div className={`wrap grid items-end gap-x-10 ${art ? "md:grid-cols-[7fr_4fr]" : ""}`}>
-        <div className="self-center py-14 lg:py-24">
-          <h1 className="max-w-4xl">{title}</h1>
-          {children && <div className="mt-6 max-w-2xl text-xl text-mint">{children}</div>}
-        </div>
-        {art && <div className="mx-auto w-3/5 max-w-sm pb-10 md:w-full">{art}</div>}
-      </div>
-    </div>
-  );
-}
-
 const reasons: { art: SpotName; title: string; body: string }[] = [
   { art: "network", title: "One enquiry, several hospitals", body: "Send your details once. You do not have to call each hospital separately." },
   { art: "calendar", title: "You set the preferences", body: "Tell us your city, the hospital you prefer and the date that suits you." },

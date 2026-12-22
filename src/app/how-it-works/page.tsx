@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Spot } from "@/components/art/Spot";
-import { PageHead } from "@/components/Sections";
+import { StepsScene } from "@/components/art/Scenes";
+import { Hero } from "@/components/Hero";
 import { ThreadSteps } from "@/components/ThreadSteps";
 
 export const metadata: Metadata = { title: "How it works", description: "What happens after you send a surgery enquiry to UmeHealthTech." };
@@ -18,9 +18,15 @@ const faqs = [
 export default function HowItWorks() {
   return (
     <>
-      <PageHead title="How it works" art={<Spot name="network" className="w-full" />}>From your first message to your decision, in four steps.</PageHead>
+      <Hero title="Four steps, one thread" tone="on-dark bg-leaf text-white" art={<StepsScene />}>
+        <p>From your first message to your decision: you enquire, we contact you, a hospital doctor examines you, and you decide.</p>
+        <div className="hero-actions">
+          <Link href="/contact" className="btn btn-solid">Patient enquiry</Link>
+          <a href="#questions" className="btn btn-line">Questions</a>
+        </div>
+      </Hero>
       <section className="section bg-mint"><div className="wrap"><h2 className="sr-only">The four steps</h2><ThreadSteps /></div></section>
-      <section className="section wrap grid gap-10 lg:grid-cols-[4fr_7fr]">
+      <section id="questions" className="section wrap grid gap-10 lg:grid-cols-[4fr_7fr]">
         <h2>Common questions</h2>
         <div>
           {faqs.map(([q, a]) => (

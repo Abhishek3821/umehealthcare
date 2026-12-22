@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnquiryForm } from "@/components/EnquiryForm";
-import { PageHead } from "@/components/Sections";
+import { PlayArt } from "@/components/art/SurgeryArt";
+import { toneOf } from "@/components/art/tones";
+import { Hero } from "@/components/Hero";
 import { SurgeryStory } from "@/components/SurgeryStory";
 import { getProcedure, procedures } from "@/lib/procedures";
 
@@ -25,14 +27,18 @@ export default async function ProcedurePage({ params }: PageProps<"/procedures/[
     { title: "What it can't do", body: p.limits },
     { title: "Risks to discuss", body: p.risks },
   ];
+  const light = toneOf(p.slug).includes("text-night");
   const others = procedures.filter((o) => o.slug !== p.slug);
   return (
     <>
-      <PageHead title={p.name}>
+      <Hero title={p.name} tone={`${light ? "" : "on-dark"} ${toneOf(p.slug)}`} bleed art={<PlayArt slug={p.slug} className="h-full" />}>
         <p>{p.summary}</p>
-        <a href="#enquiry" className="btn btn-solid mt-8 text-lg">Patient enquiry</a>
-      </PageHead>
-      <SurgeryStory slug={p.slug} parts={parts} />
+        <div className="hero-actions">
+          <a href="#enquiry" className={`btn ${light ? "btn-night" : "btn-solid"}`}>Patient enquiry</a>
+          <a href="#details" className="btn btn-line">Read the details</a>
+        </div>
+      </Hero>
+      <div id="details"><SurgeryStory slug={p.slug} parts={parts} /></div>
       <section id="enquiry" className="section bg-mint">
         <div className="wrap grid gap-10 lg:grid-cols-[4fr_7fr] lg:gap-14">
           <h2>Ask about {p.name.toLowerCase()}</h2>

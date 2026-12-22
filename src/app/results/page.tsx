@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
-import { PageHead, ResultsGrid } from "@/components/Sections";
+import { Compare } from "@/components/Compare";
+import { Hero } from "@/components/Hero";
+import { ResultsGrid } from "@/components/Sections";
 
 export const metadata: Metadata = { title: "Before and after" };
 
 export default function Results() {
   return (
     <>
-      <PageHead title="Before and after">Drag across each picture to compare. It shows what an operation sets out to change, not a promise of your result.</PageHead>
-      <div className="wrap section"><ResultsGrid /></div>
+      <Hero title="Before and after" bleed art={<Compare fill slug="liposuction" label="Liposuction" />}>
+        <p className="text-mint">Drag across the picture to compare. It shows what an operation sets out to change, not a promise of your result.</p>
+        <div className="hero-actions"><a href="#all" className="btn btn-solid">Compare every surgery</a></div>
+      </Hero>
+      <div id="all" className="wrap section"><ResultsGrid /></div>
     </>
   );
 }

@@ -6,10 +6,10 @@ import { useEffect, useRef, useState } from "react";
 import { StillArt } from "./art/SurgeryArt";
 import { toneOf } from "./art/tones";
 
-type Props = { label: string; before?: string; after?: string; slug?: string };
+type Props = { label: string; before?: string; after?: string; slug?: string; fill?: boolean };
 
 /** Drag (or use arrow keys) to move between before and after. */
-export function Compare({ before, after, slug, label }: Props) {
+export function Compare({ before, after, slug, label, fill }: Props) {
   const [pos, setPos] = useState(50);
   const ref = useRef<HTMLDivElement>(null);
   const sweep = useRef<{ stop: () => void } | null>(null);
@@ -28,7 +28,7 @@ export function Compare({ before, after, slug, label }: Props) {
     src ? <Image src={src} alt={`${name}: ${label}`} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
       : slug ? <div className={`absolute inset-0 ${toneOf(slug)}`}><StillArt slug={slug} at={at} className="h-full w-full" /></div> : null;
   return (
-    <div ref={ref} className="relative aspect-square overflow-hidden rounded-3xl has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-leaf">
+    <div ref={ref} className={`relative overflow-hidden ${fill ? "h-full" : "aspect-square rounded-3xl"} has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-leaf`}>
       {side(after, "After", 1)}
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>{side(before, "Before", 0)}</div>
       <span className="absolute top-4 left-4 rounded-full bg-white px-3 text-base font-medium text-night">Before</span>

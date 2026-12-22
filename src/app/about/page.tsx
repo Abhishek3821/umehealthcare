@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HeroScene } from "@/components/art/Scenes";
-import { PageHead, WhyChoose } from "@/components/Sections";
+import { ChoiceScene } from "@/components/art/Scenes";
+import { Hero } from "@/components/Hero";
+import { WhyChoose } from "@/components/Sections";
 
 export const metadata: Metadata = { title: "About", description: "What UmeHealthTech does, and what it leaves to doctors." };
 
 export default function About() {
   return (
     <>
-      <div className="[&_.pb-10]:pb-0"><PageHead title="We help you ask, before you agree" art={<HeroScene className="w-full" />}>UmeHealthTech connects people who may need surgery with hospitals that offer it.</PageHead></div>
+      <Hero title="We help you ask, before you agree" art={<ChoiceScene />}>
+        <p className="text-mint">UmeHealthTech connects people who may need surgery with hospitals that offer it.</p>
+        <div className="hero-actions">
+          <Link href="/contact" className="btn btn-solid">Patient enquiry</Link>
+          <Link href="/how-it-works" className="btn btn-line">How it works</Link>
+        </div>
+      </Hero>
       <section className="section wrap grid gap-12 md:grid-cols-2">
         <div className="rounded-3xl bg-mint p-8 sm:p-10">
           <h2 className="text-4xl">What we do</h2>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HeroScene, HospitalScene } from "@/components/art/Scenes";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { Hero } from "@/components/Hero";
 import { ContactOptions, hasContact, HospitalNetwork, PostList, ResultsGrid, Reviews, WhyChoose } from "@/components/Sections";
 import { SurgeryTiles } from "@/components/SurgeryTiles";
 import { ThreadSteps } from "@/components/ThreadSteps";
@@ -18,19 +19,13 @@ function Heading({ title, href, more }: { title: string; href: string; more: str
 export default function Home() {
   return (
     <>
-      <section className="on-dark overflow-hidden bg-green text-white">
-        <div className="wrap grid gap-x-8 lg:min-h-[min(46rem,calc(100dvh-4.5rem))] lg:grid-cols-[6fr_5fr]">
-          <div className="self-center pt-14 pb-10 lg:py-20">
-            <h1>From first question to full recovery.</h1>
-            <p className="mt-7 max-w-lg text-xl text-mint">UmeHealthTech connects patients with hospitals for cosmetic, lipoma, piles and fistula surgery. Read the facts, then send one enquiry.</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <a href="#enquiry" className="btn btn-solid">Patient enquiry</a>
-              <Link href="/procedures" className="btn btn-line">See surgeries</Link>
-            </div>
-          </div>
-          <HeroScene className="mx-auto w-full max-w-xl self-end lg:max-w-none" />
+      <Hero title="From first question to full recovery." art={<HeroScene className="h-full w-full" />}>
+        <p className="text-mint">UmeHealthTech connects patients with hospitals for cosmetic, lipoma, piles and fistula surgery. Read the facts, then send one enquiry.</p>
+        <div className="hero-actions">
+          <a href="#enquiry" className="btn btn-solid">Patient enquiry</a>
+          <Link href="/procedures" className="btn btn-line">See surgeries</Link>
         </div>
-      </section>
+      </Hero>
 
       <section className="section wrap">
         <Heading title="Surgeries we help with" href="/procedures" more="All surgeries" />

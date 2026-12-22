@@ -102,10 +102,19 @@ const spots = {
       <motion.path d="M100 92 V116 M88 104 H112" {...thread} />
     </>
   ),
+  lock: (
+    <>
+      <path d="M62 92 V62 A38 38 0 0 1 138 62 V92" {...line} stroke={c.sage} strokeWidth={16} />
+      <rect x="34" y="86" width="132" height="96" rx="18" fill={c.coral} />
+      <circle cx="100" cy="126" r="15" fill={c.night} />
+      <path d="M100 130 V156" {...line} strokeWidth={12} />
+      <motion.path d="M52 166 H148" {...thread} />
+    </>
+  ),
   layers: (
     <>
-      <path d="M10 60 C50 40 90 78 130 58 S180 56 190 60 V96 H10 Z" fill={c.skin} />
-      <path d="M10 96 C50 82 90 112 130 96 S180 92 190 96 V136 H10 Z" fill={c.butter} />
+      <path d="M10 60 C50 40 90 78 130 58 S180 56 190 60 V120 H10 Z" fill={c.skin} />
+      <path d="M10 96 C50 82 90 112 130 96 S180 92 190 96 V160 H10 Z" fill={c.butter} />
       <path d="M10 136 C50 126 90 146 130 136 S180 132 190 136 V172 H10 Z" fill={c.coral} />
       <motion.path d="M100 20 V166" {...thread} strokeDasharray="none" />
     </>
@@ -113,6 +122,11 @@ const spots = {
 };
 
 export type SpotName = keyof typeof spots;
+
+/** The same drawing placed inside a larger scene, which supplies the on/off state. */
+export function SpotGroup({ name, x, y, scale }: { name: SpotName; x: number; y: number; scale: number }) {
+  return <g transform={`translate(${x} ${y}) scale(${scale})`}>{spots[name]}</g>;
+}
 
 export function Spot({ name, className }: { name: SpotName; className?: string }) {
   return (

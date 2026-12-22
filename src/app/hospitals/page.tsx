@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HospitalScene } from "@/components/art/Scenes";
-import { HospitalNetwork, PageHead } from "@/components/Sections";
+import { Hero } from "@/components/Hero";
+import { HospitalNetwork } from "@/components/Sections";
 import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = { title: "Hospital network", description: "Hospitals you can choose when you send an enquiry to UmeHealthTech." };
@@ -16,8 +17,10 @@ const checks = [
 export default function Hospitals() {
   return (
     <>
-      <PageHead title="A network of hospitals">Name the hospital you prefer in your enquiry, or leave it open and tell us your city.</PageHead>
-      <div className="overflow-hidden bg-mint"><HospitalScene className="mx-auto w-[170%] max-w-7xl -translate-x-[20%] pt-10 sm:w-full sm:translate-x-0" /></div>
+      <Hero title="A network of hospitals" tone="hero-wide bg-mint text-night" art={<HospitalScene play className="absolute bottom-0 left-1/2 aspect-5/2 h-full -translate-x-1/2" />}>
+        <p>Name the hospital you prefer in your enquiry, or leave it open and tell us your city.</p>
+        <div className="hero-actions"><Link href="/contact" className="btn btn-night">Patient enquiry</Link></div>
+      </Hero>
       <div className="wrap section">
         <h2 className="mb-8">Partner hospitals</h2>
         <HospitalNetwork />

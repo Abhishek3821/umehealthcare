@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Spot } from "@/components/art/Spot";
-import { PageHead } from "@/components/Sections";
+import { Hero } from "@/components/Hero";
 
 export default function NotFound() {
   return (
-    <PageHead title="We couldn't find that page" art={<Spot name="question" className="w-full" />}>
+    <Hero title="We couldn't find that page" long tone="bg-mint text-night" art={<Spot name="question" className="h-full w-full p-2 lg:p-20" />}>
       <p>The link may be old or mistyped.</p>
-      <Link href="/procedures" className="btn btn-solid mt-6 text-lg">See surgeries</Link>
-    </PageHead>
+      <div className="hero-actions"><Link href="/procedures" className="btn btn-night">See surgeries</Link></div>
+    </Hero>
   );
 }

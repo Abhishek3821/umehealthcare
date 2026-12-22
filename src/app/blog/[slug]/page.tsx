@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Spot } from "@/components/art/Spot";
 import { Reveal } from "@/components/Reveal";
-import { PageHead } from "@/components/Sections";
+import { Hero } from "@/components/Hero";
 import { getPost, posts } from "@/lib/posts";
 import { getProcedure } from "@/lib/procedures";
 
@@ -22,8 +22,11 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const related = getProcedure(post.related);
   return (
     <article>
-      <PageHead title={post.title} art={<Spot name={post.art} className="w-full" />}>{post.excerpt}</PageHead>
-      <div className="wrap section">
+      <Hero title={post.title} long tone="bg-mint text-night" art={<Spot name={post.art} className="mx-auto h-full w-full p-2 lg:p-16" />}>
+        <p>{post.excerpt}</p>
+        <div className="hero-actions"><a href="#guide" className="btn btn-night">Start reading</a></div>
+      </Hero>
+      <div id="guide" className="wrap section">
         <div className="max-w-2xl">
           {post.sections.map((s) => (
             <Reveal key={s.heading} className="mb-12">
