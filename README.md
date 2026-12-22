@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UmeHealthTech website
 
-## Getting Started
+Next.js site for surgery information and patient enquiries.
 
-First, run the development server:
-
-```bash
+```
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where to change things
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+| --- | --- |
+| Phone, WhatsApp, address, hospitals, results, reviews | `src/lib/site.ts` |
+| Surgeries and their text | `src/lib/procedures.ts` |
+| Guides | `src/lib/posts.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Receiving callback requests in Google Sheets
 
-## Learn More
+1. Create a Google Sheet. Open Extensions > Apps Script and paste the script below.
+2. Replace `CHANGE_ME` with a long random password.
+3. Choose Deploy > New deployment > Web app. Run as yourself, with access for anyone.
+4. Create `.env.local` in this folder with the two lines below, then restart the site. Add the same two values in your hosting settings.
 
-To learn more about Next.js, take a look at the following resources:
+```
+ENQUIRY_WEBHOOK_URL=https://script.google.com/macros/s/.../exec
+ENQUIRY_WEBHOOK_SECRET=the same password
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```js
+const SECRET = "CHANGE_ME";
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+function doPost(e) {
+  const d = JSON.parse(e.postData.contents);
+  if (d.secret !== SECRET) return reply({ ok: false });
+  // The leading apostrophe stops a cell from being read as a formula.
+  const safe = (v) => (/^[=+\-@]/.test(v) ? "'" + v : v);
+  SpreadsheetApp.getActiveSpreadsheet().getSheets()[0].appendRow(
+    [new Date(), d.name, d.phone, d.surgery, d.city, d.hospital, d.date].map((v) =>
+      typeof v === "string" ? safe(v) : v));
+  return reply({ ok: true });
+}
 
-## Deploy on Vercel
+function reply(body) {
+  return ContentService.createTextOutput(JSON.stringify(body)).setMimeType(ContentService.MimeType.JSON);
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Any other service works too, as long as it accepts a JSON POST and replies `{"ok": true}`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The sheet holds patient health details, so share it only with people who handle enquiries.
