@@ -1,20 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 import { requestCallback } from "@/app/actions";
 import { enquiryMessage, readEnquiry, todayInIndia, type EnquiryErrors } from "@/lib/enquiry";
 import { procedures } from "@/lib/procedures";
 import { hospitals, whatsappLink } from "@/lib/site";
 
 const cities = [...new Set(hospitals.map((h) => h.city))].sort();
+const noChange = () => () => {};
 
 export function EnquiryForm({ surgery = "" }: { surgery?: string }) {
   const id = useId();
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
   const [sending, setSending] = useState(false);
-  const [city, setCity] = useState("");
+  // Answers carried over from the opening screen, read after hydration.
+  const query = new URLSearchParams(useSyncExternalStore(noChange, () => window.location.search, () => ""));
+  const chosen = surgery || (query.get("surgery") ?? "");
+  const [typedCity, setCity] = useState<string | null>(null);
+  const city = typedCity ?? query.get("city") ?? "";
 
   const inCity = hospitals.filter((h) => h.city.toLowerCase() === city.trim().toLowerCase());
   const choices = inCity.length ? inCity : hospitals;
@@ -76,9 +81,14 @@ export function EnquiryForm({ surgery = "" }: { surgery?: string }) {
   return (
     <form onSubmit={submit} noValidate className="grid gap-5 sm:grid-cols-2">
       {field("name", "Patient name", <input {...props("name")} autoComplete="name" maxLength={100} />)}
-      {field("phone", "Phone number", <input {...props("phone")} type="tel" autoComplete="tel" maxLength={20} />)}
+      {field("phone", "Phone number", (
+        <span className="flex">
+          <span aria-hidden className="grid place-content-center rounded-l-sm border border-r-0 border-[#85828f] bg-porcelain px-3 font-medium">+91</span>
+          <input {...props("phone")} className="field rounded-l-none" type="tel" autoComplete="tel-national" maxLength={20} />
+        </span>
+      ))}
       {field("surgery", "Surgery needed", (
-        <select {...props("surgery")} defaultValue={surgery}>
+        <select key={chosen} {...props("surgery")} defaultValue={chosen}>
           <option value="">Choose a surgery</option>
           {procedures.map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}
         </select>
@@ -93,12 +103,12 @@ export function EnquiryForm({ surgery = "" }: { surgery?: string }) {
       ) : <input {...props("hospital")} maxLength={100} />)}
       {field("date", "Preferred consultation date (optional)", <input {...props("date")} type="date" onFocus={(e) => { e.target.min = todayInIndia(); }} />)}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-      <div className="flex flex-wrap gap-3 sm:col-span-2">
+      <div className="mt-2 grid gap-3 sm:col-span-2 sm:grid-cols-2">
         <button className="btn btn-solid" type="submit" value="callback" disabled={sending}>{sending ? "Sending request" : "Request a callback"}</button>
         <button className="btn btn-line" type="submit" value="whatsapp" disabled={sending}>Enquire on WhatsApp</button>
       </div>
       <p className="text-base text-quiet sm:col-span-2">We use these details to answer your enquiry. <Link className="link" href="/privacy">Privacy</Link></p>
-      <p role="status" className={`font-medium sm:col-span-2 ${status ? "" : "hidden"} ${status?.ok ? "text-violet" : "text-error"}`}>{status?.text}</p>
+      <p role="status" className={`font-medium sm:col-span-2 ${status ? "" : "hidden"} ${status?.ok ? "text-leaf" : "text-error"}`}>{status?.text}</p>
     </form>
   );
 }

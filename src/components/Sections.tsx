@@ -4,26 +4,24 @@ import { hospitals, results, reviews, site, telLink, whatsappLink } from "@/lib/
 import { procedures } from "@/lib/procedures";
 import { posts } from "@/lib/posts";
 import { hasArt } from "./art/tones";
-import { Spot, type SpotName } from "./art/Spot";
 import { Compare } from "./Compare";
-import { Reveal } from "./Reveal";
+import { Photo } from "./Photo";
 
-const reasons: { art: SpotName; title: string; body: string }[] = [
-  { art: "network", title: "One enquiry, several hospitals", body: "Send your details once. You do not have to call each hospital separately." },
-  { art: "calendar", title: "You set the preferences", body: "Tell us your city, the hospital you prefer and the date that suits you." },
-  { art: "risk", title: "Risks are on the page", body: "Every surgery page covers recovery, limits and risks, not only the benefits." },
-  { art: "chat", title: "WhatsApp or a phone call", body: "Choose how you want to hear back. Your enquiry does not commit you to surgery." },
+const reasons = [
+  { title: "One enquiry, several hospitals", body: "Send your details once. You do not have to call each hospital separately." },
+  { title: "You set the preferences", body: "Tell us your city, the hospital you prefer and the date that suits you." },
+  { title: "Risks are on the page", body: "Every surgery page covers recovery, limits and risks, not only the benefits." },
+  { title: "WhatsApp or a phone call", body: "Choose how you want to hear back. Your enquiry does not commit you to surgery." },
 ];
 
 export function WhyChoose() {
   return (
-    <ul className="grid gap-x-12 gap-y-12 sm:grid-cols-2">
-      {reasons.map((r, i) => (
-        <Reveal as="li" key={r.title} delay={(i % 2) * 0.1}>
-          <Spot name={r.art} className="w-36 rounded-3xl bg-mint p-5" />
-          <h3 className="mt-4">{r.title}</h3>
-          <p className="mt-2 max-w-md">{r.body}</p>
-        </Reveal>
+    <ul className="border-t border-night">
+      {reasons.map((r) => (
+        <li key={r.title} className="grid gap-2 border-b border-line py-6 md:grid-cols-2 md:gap-10">
+          <h3>{r.title}</h3>
+          <p className="text-quiet">{r.body}</p>
+        </li>
       ))}
     </ul>
   );
@@ -48,20 +46,20 @@ export function HospitalNetwork() {
   );
 }
 
-/** Real patient photographs when there are any, otherwise clearly labelled drawings. */
+/** Real patient photographs when there are any, otherwise clearly labelled illustrations. */
 export function ResultsGrid({ limit }: { limit?: number }) {
   if (!results.length) {
     return (
       <>
         <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {procedures.filter((p) => hasArt(p.slug)).slice(0, limit).map((p, i) => (
-            <Reveal as="li" key={p.slug} delay={(i % 3) * 0.1}>
+          {procedures.filter((p) => hasArt(p.slug)).slice(0, limit).map((p) => (
+            <li key={p.slug}>
               <Compare slug={p.slug} label={p.name} />
               <h3 className="mt-4"><Link className="hover:underline" href={`/procedures/${p.slug}`}>{p.name}</Link></h3>
-            </Reveal>
+            </li>
           ))}
         </ul>
-        <p className="mt-8 max-w-2xl text-quiet">These are drawings, not patients. They show what each surgery sets out to change. Your result may differ.</p>
+        <p className="mt-8 max-w-2xl text-quiet">These are computer-made illustrations, not patients. They show what each surgery sets out to change. Your result may differ.</p>
       </>
     );
   }
@@ -91,20 +89,34 @@ export function Reviews() {
   );
 }
 
-export function PostList({ heading: H = "h3", limit }: { heading?: "h2" | "h3"; limit?: number }) {
+/** Magazine layout: the first guide large, the rest beside it. */
+export function PostList({ heading: H = "h3" }: { heading?: "h2" | "h3" }) {
+  const [lead, ...rest] = posts;
   return (
-    <ul className="grid gap-4">
-      {posts.slice(0, limit).map((p) => (
-        <Reveal as="li" key={p.slug}>
-          <Link href={`/blog/${p.slug}`} className="group grid items-center gap-x-10 gap-y-4 rounded-3xl bg-mint p-6 transition-colors hover:bg-sage sm:grid-cols-[9rem_1fr] sm:p-8">
-            <Spot name={p.art} className="w-28 sm:w-36" />
-            <div>
-              <H className="text-2xl leading-tight sm:text-3xl">{p.title}</H>
-              <p className="mt-2 max-w-2xl">{p.excerpt}</p>
-            </div>
-          </Link>
-        </Reveal>
-      ))}
+    <ul className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+      <li>
+        <Link href={`/blog/${lead.slug}`} className="on-dark group relative flex h-full min-h-[28rem] flex-col justify-end overflow-hidden bg-night text-white">
+          <Photo name={`guides/${lead.slug}`} alt="" sizes="(min-width: 1024px) 80vw, 160vw" className="transition-transform duration-700 group-hover:scale-105" />
+          <div className="relative bg-linear-to-t from-night via-night/85 to-transparent p-6 pt-28 sm:p-8 sm:pt-32">
+            <H className="text-3xl leading-tight font-medium tracking-tight sm:text-4xl">{lead.title}</H>
+            <p className="mt-3 max-w-lg text-[#cfcde0]">{lead.excerpt}</p>
+          </div>
+        </Link>
+      </li>
+      <li>
+        <ul className="grid gap-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8">
+          {rest.map((p) => (
+            <li key={p.slug}>
+              <Link href={`/blog/${p.slug}`} className="group grid grid-cols-[7rem_1fr] items-center gap-4 sm:block">
+                <div className="relative aspect-4/3 overflow-hidden">
+                  <Photo name={`guides/${p.slug}`} alt="" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 112px" className="transition-transform duration-700 group-hover:scale-105" />
+                </div>
+                <H className="text-lg leading-snug font-medium group-hover:text-leaf sm:mt-3 sm:text-xl">{p.title}</H>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </li>
     </ul>
   );
 }

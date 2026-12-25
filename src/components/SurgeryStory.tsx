@@ -23,7 +23,7 @@ export function SurgeryStory({ slug, parts }: { slug: string; parts: { title: st
             <p className="mt-4 text-xl leading-relaxed">{p.body}</p>
           </section>
         ))}
-        <p className="pb-16 text-quiet">General information with a simplified drawing. Your own options, timings and risks are decided after an examination.</p>
+        <p className="pb-16 text-quiet">General information with a simplified illustration. Your own options, timings and risks are decided after an examination.</p>
       </div>
     </div>
   );

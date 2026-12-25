@@ -1,11 +1,11 @@
 /** Illustration palette. Matches the theme tokens in globals.css. */
 export const c = {
-  night: "#082a27",
-  green: "#0b3b36",
-  leaf: "#1f7566",
-  sage: "#8fc3b1",
-  mint: "#dcede6",
-  thread: "#ffb627",
+  night: "#140b3d",
+  green: "#1d0a63",
+  leaf: "#240483",
+  sage: "#9fe6dc",
+  mint: "#e9eefb",
+  thread: "#02d6c2",
   butter: "#ffe2a0",
   coral: "#f2765c",
   blush: "#f8c4b4",

@@ -1,12 +1,12 @@
-/** Panel colour behind each surgery drawing. */
+/** Panel colour behind each surgery pair, matched to the image background. */
 const tones: Record<string, string> = {
-  "breast-augmentation": "bg-leaf text-white",
-  "breast-reduction": "bg-green text-white",
-  rhinoplasty: "bg-coral text-night",
-  liposuction: "bg-sage text-night",
-  "lipoma-removal": "bg-mint text-night",
-  "piles-surgery": "bg-leaf text-white",
-  "fistula-surgery": "bg-thread text-night",
+  "breast-augmentation": "bg-[#e4eafc] text-night",
+  "breast-reduction": "bg-[#e6ecfc] text-night",
+  rhinoplasty: "bg-[#e6ecfc] text-night",
+  liposuction: "bg-[#e6ecfc] text-night",
+  "lipoma-removal": "bg-[#e2ebfc] text-night",
+  "piles-surgery": "bg-[#e4ecf9] text-night",
+  "fistula-surgery": "bg-[#e5ebf9] text-night",
 };
 
 export const hasArt = (slug: string) => slug in tones;

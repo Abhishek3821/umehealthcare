@@ -35,7 +35,7 @@ export function Compare({ before, after, slug, label, fill }: Props) {
       <span className="absolute top-4 right-4 rounded-full bg-white px-3 text-base font-medium text-night">After</span>
       <div aria-hidden className="absolute inset-y-0 w-1.5 -translate-x-1/2 bg-thread" style={{ left: `${pos}%` }}>
         <div className="absolute top-1/2 left-1/2 grid size-11 -translate-1/2 place-items-center rounded-full bg-thread">
-          <svg viewBox="0 0 24 24" className="size-6"><path d="M9 6 L3 12 L9 18 M15 6 L21 12 L15 18" fill="none" stroke="#082a27" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <svg viewBox="0 0 24 24" className="size-6"><path d="M9 6 L3 12 L9 18 M15 6 L21 12 L15 18" fill="none" stroke="#140b3d" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </div>
       </div>
       <input type="range" min={0} max={100} value={pos} step="any" onPointerDown={() => sweep.current?.stop()} onChange={(e) => { sweep.current?.stop(); setPos(+e.target.value); }} aria-label={`Compare before and after: ${label}`} className="absolute inset-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0" />

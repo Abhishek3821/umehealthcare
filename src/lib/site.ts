@@ -3,7 +3,7 @@
  * site, so fill these in before going live.
  */
 export const site = {
-  name: "UmeHealthTech",
+  name: "UME Healthcare",
   url: "http://localhost:3000",
   phone: "", // e.g. "+91 98765 43210"
   whatsapp: "", // digits only with country code, e.g. "919876543210"

@@ -18,6 +18,9 @@ export type Procedure = {
   recovery: string;
   limits: string;
   risks: string;
+  /** Short answers for the recovery table. Only for published surgeries. */
+  /** `days` marks the leave planner: shortest and longest time off, only where the text above states one. */
+  glance?: { anaesthesia: string; backToWork: string; healing: string; days?: [number, number] };
 };
 
 /**
@@ -43,6 +46,7 @@ const library: Procedure[] = [
     recovery: "A splint usually stays on for about a week. Most visible bruising settles in two to three weeks, while fine swelling at the tip can take a year or longer.",
     limits: "Skin thickness decides how much definition will show. A nose can be brought into better balance, but it cannot be copied from a photograph.",
     risks: "Bleeding, infection, breathing difficulty, asymmetry, and the possibility of a second operation.",
+    glance: { anaesthesia: "General, in most cases", backToWork: "Splint stays on about a week", healing: "Tip swelling can take a year or more", days: [7, 7] },
   },
   {
     slug: "eyelid-surgery", name: "Eyelid surgery", category: "face",
@@ -79,6 +83,7 @@ const library: Procedure[] = [
     recovery: "Desk work is often possible in about a week. Heavy lifting and chest exercise wait for around six weeks.",
     limits: "An implant adds volume. It does not correct significant sagging on its own.",
     risks: "Infection, hardening around the implant, rupture, changes in sensation, and further surgery. A rare lymphoma has been linked mainly to textured implants.",
+    glance: { anaesthesia: "General, in most cases", backToWork: "Desk work in about a week", healing: "No heavy lifting for about 6 weeks", days: [7, 7] },
   },
   {
     slug: "breast-reduction", name: "Breast reduction", category: "breast",
@@ -88,6 +93,7 @@ const library: Procedure[] = [
     recovery: "Most people take one to two weeks away from work and wear a support bra for several weeks.",
     limits: "Scars are permanent, though they usually fade. Breast size can still change with weight or pregnancy.",
     risks: "Delayed healing, loss of nipple sensation, difficulty breastfeeding, asymmetry, and bleeding.",
+    glance: { anaesthesia: "General", backToWork: "1 to 2 weeks", healing: "Support bra for several weeks", days: [7, 14] },
   },
   {
     slug: "breast-lift", name: "Breast lift", category: "breast",
@@ -115,6 +121,7 @@ const library: Procedure[] = [
     recovery: "Soreness and swelling are normal. A compression garment is worn for weeks, and shape settles over about three to six months.",
     limits: "It is not a weight-loss treatment and does not tighten very loose skin.",
     risks: "Uneven contour, fluid collection, numbness, blood clots, and, rarely, serious complications such as fat embolism.",
+    glance: { anaesthesia: "Ask your surgeon", backToWork: "Ask your surgeon", healing: "Shape settles in 3 to 6 months" },
   },
   {
     slug: "tummy-tuck", name: "Tummy tuck", category: "body",
@@ -187,6 +194,7 @@ const library: Procedure[] = [
     recovery: "Many people go home the same day and return to desk work within a day or two. Stitches, if used, usually come out in one to two weeks.",
     limits: "It leaves a small scar, and it does not prevent new lipomas from forming elsewhere.",
     risks: "Bleeding, infection, fluid collection, numbness near the scar, and the lump returning.",
+    glance: { anaesthesia: "Local, general if large or deep", backToWork: "Desk work in 1 to 2 days", healing: "Stitches out in 1 to 2 weeks", days: [1, 2] },
   },
   {
     slug: "piles-surgery", name: "Piles surgery", category: "piles",
@@ -196,6 +204,7 @@ const library: Procedure[] = [
     recovery: "Many people go home the same day or the next. Pain is usually worst in the first week, and recovery ranges from several days to a few weeks depending on the method.",
     limits: "Piles can return, especially with constipation and straining. Less painful methods can have a higher chance of recurrence.",
     risks: "Pain, bleeding, infection, difficulty passing urine for a short time, narrowing of the anus, and, rarely, loss of bowel control.",
+    glance: { anaesthesia: "Regional or general", backToWork: "Several days to a few weeks", healing: "Worst pain is usually in week one", days: [3, 21] },
   },
   {
     slug: "fistula-surgery", name: "Fistula surgery", category: "piles",
@@ -205,6 +214,7 @@ const library: Procedure[] = [
     recovery: "Many people return to light work in one to two weeks. The wound can take several weeks to heal and needs regular cleaning and dressing.",
     limits: "Complex fistulas may need more than one operation, and some come back.",
     risks: "Recurrence, infection, bleeding, slow healing, and some loss of control over wind or stool.",
+    glance: { anaesthesia: "Ask your surgeon", backToWork: "1 to 2 weeks for light work", healing: "Wound can take several weeks", days: [7, 14] },
   },
 ];
 
@@ -217,3 +227,14 @@ export const procedures = published.map((slug) => {
 export const categories = allCategories.filter((c) => procedures.some((p) => p.category === c.id));
 
 export const getProcedure = (slug: string) => procedures.find((p) => p.slug === slug);
+
+/** Patients know what bothers them before they know a procedure's name. */
+export const concerns: Record<string, string> = {
+  "piles-surgery": "Bleeding or a lump when passing stool",
+  "fistula-surgery": "Discharge or repeated swelling near the anus",
+  "lipoma-removal": "A soft lump under the skin",
+  "breast-reduction": "Heavy breasts, with neck or back strain",
+  "breast-augmentation": "Wanting more breast volume",
+  rhinoplasty: "Nose shape, or a blocked airway",
+  liposuction: "Fat that stays despite a steady weight",
+};

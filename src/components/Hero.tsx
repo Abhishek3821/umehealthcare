@@ -1,12 +1,11 @@
 type Props = {
   title: string;
-  /** Background and text colour classes. */
-  tone?: string;
+  /** Picture that fills the other half of the screen. */
   art: React.ReactNode;
-  /** Let the art fill its half of the screen, edge to edge. */
-  bleed?: boolean;
   /** Use for long titles, such as guides. */
   long?: boolean;
+  /** For pictures that are used rather than looked at: shown whole, with no fade. */
+  plain?: boolean;
   children?: React.ReactNode;
 };
 
@@ -21,15 +20,27 @@ export function HeroTitle({ title, long }: { title: string; long?: boolean }) {
   );
 }
 
-/** Opening section of every page. Fills exactly one screen below the header. */
-export function Hero({ title, tone = "on-dark bg-green text-white", art, bleed, long, children }: Props) {
+/** Opening section of a page, built like the home page: words on white, the picture melting into it. */
+export function Hero({ title, art, long, plain, children }: Props) {
   return (
-    <section data-hero className={`hero ${tone}`}>
+    <section data-hero className={`hero ${plain ? "hero-plain" : ""}`}>
+      <div className="hero-art"><div>{art}</div></div>
       <div className="hero-copy">
         <HeroTitle title={title} long={long} />
         {children && <div className="hero-body">{children}</div>}
       </div>
-      <div className={`hero-art ${bleed ? "hero-bleed" : ""}`}><div>{art}</div></div>
     </section>
+  );
+}
+
+/** Opening for pages where the content itself is the picture. */
+export function PageHead({ title, children }: { title: string; children?: React.ReactNode }) {
+  return (
+    <header className="border-b border-line bg-porcelain">
+      <div className="wrap py-[clamp(2.5rem,7vw,5.5rem)]">
+        <HeroTitle title={title} />
+        {children && <div className="mt-5 max-w-xl text-xl text-quiet">{children}</div>}
+      </div>
+    </header>
   );
 }

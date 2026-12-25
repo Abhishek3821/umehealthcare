@@ -1,137 +1,189 @@
 "use client";
 
-import { motion } from "motion/react";
+import { m } from "motion/react";
+import { useId } from "react";
 import { c } from "./colors";
+import { paint, Shades } from "./shade";
 
-const line = { fill: "none", stroke: c.night, strokeWidth: 6, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+const line = { fill: "none", stroke: c.night, strokeWidth: 3, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 const draw = {
   variants: { off: { pathLength: 0 }, on: { pathLength: 1 } },
   transition: { duration: 1.1, delay: 0.25, ease: "easeInOut" },
 } as const;
-const thread = { fill: "none", stroke: c.thread, strokeWidth: 8, strokeLinecap: "round", strokeLinejoin: "round", ...draw } as const;
+const thread = { fill: "none", stroke: c.thread, strokeWidth: 6, strokeLinecap: "round", strokeLinejoin: "round", ...draw } as const;
 
-const MiniHospital = ({ x, y, fill }: { x: number; y: number; fill: string }) => (
-  <g transform={`translate(${x} ${y})`}><rect width="52" height="58" rx="6" fill={fill} /><path d="M26 12 V32 M16 22 H36" stroke={c.white} strokeWidth="7" strokeLinecap="round" /><rect x="19" y="40" width="14" height="18" fill={c.night} /></g>
+type Paint = ReturnType<typeof paint>;
+
+/** A soft contact shadow, so objects sit on a surface instead of floating flat. */
+const Floor = ({ u }: { u: Paint }) => <ellipse cx="100" cy="182" rx="80" ry="10" fill={u("shadow")} />;
+
+const MiniHospital = ({ x, y, u }: { x: number; y: number; u: Paint }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect width="54" height="58" rx="3" fill={u("wall")} stroke="#aebdc4" strokeWidth="1.5" />
+    <path d="M6 32 H48 M6 42 H48" stroke={u("glass")} strokeWidth="6" />
+    <path d="M27 9 V25 M19 17 H35" stroke={c.leaf} strokeWidth="5" />
+    <rect x="20" y="46" width="14" height="12" fill={c.night} />
+  </g>
 );
 
-const spots = {
+const person = (u: Paint, x: number, y: number, s = 1) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M-10 18 H10 V40 H-10 Z" fill={u("skinDark")} />
+    <path d="M-58 104 C-58 58 -32 40 -12 36 Q0 48 12 36 C32 40 58 58 58 104 Z" fill={u("teal")} />
+    <path d="M-23 -2 C-23 -34 23 -34 23 -2 C23 20 12 32 0 32 C-12 32 -23 20 -23 -2 Z" fill={u("skin")} />
+    <path d="M-25 2 C-32 -34 0 -42 14 -33 C30 -30 30 -10 24 4 C22 -12 14 -18 6 -20 C-6 -12 -20 -12 -25 2 Z" fill={u("hair")} />
+    <path d="M-12 2 h8 M4 2 h8 M-7 19 q7 4 14 0" {...line} strokeWidth={2} />
+  </g>
+);
+
+const spots = (u: Paint) => ({
   form: (
     <>
-      <rect x="46" y="24" width="112" height="150" rx="12" fill={c.white} />
-      <rect x="78" y="12" width="48" height="26" rx="9" fill={c.leaf} />
-      <path d="M68 68 H136 M68 96 H118" {...line} stroke={c.sage} />
-      <motion.path d="M72 136 L90 152 L130 118" {...thread} />
+      <Floor u={u} />
+      <rect x="42" y="22" width="116" height="156" rx="10" fill={u("navy")} />
+      <rect x="50" y="32" width="100" height="138" rx="4" fill={u("cloth")} />
+      <path d="M80 18 H120 A6 6 0 0 1 126 24 V40 H74 V24 A6 6 0 0 1 80 18 Z" fill={u("steel")} />
+      <path d="M64 60 H136 M64 76 H122" {...line} stroke="#8fa3ab" />
+      {[100, 128].map((y) => <g key={y}><rect x="64" y={y - 8} width="14" height="14" rx="3" {...line} stroke={c.leaf} strokeWidth={2} /><path d={`M88 ${y} H134`} {...line} stroke="#c3ced3" /></g>)}
+      <m.path d="M66 99 L71 104 L82 90 M66 127 L71 132 L82 118" {...thread} strokeWidth={4} />
+      <path d="M150 150 L174 72" stroke={u("steel")} strokeWidth="9" strokeLinecap="round" />
     </>
   ),
   phone: (
     <>
-      <rect x="62" y="18" width="84" height="160" rx="18" fill={c.night} />
-      <rect x="70" y="34" width="68" height="120" rx="6" fill={c.mint} />
-      <circle cx="104" cy="82" r="21" fill={c.coral} />
-      <path d="M95 74 C93 88 102 96 114 93" {...line} stroke={c.white} strokeWidth={7} />
-      <motion.path d="M156 62 C168 78 168 98 156 114 M174 48 C194 74 194 104 174 128" {...thread} />
-      <motion.path d="M52 62 C40 78 40 98 52 114 M34 48 C14 74 14 104 34 128" {...thread} />
+      <Floor u={u} />
+      <rect x="62" y="14" width="78" height="164" rx="16" fill={u("navy")} />
+      <rect x="67" y="22" width="68" height="148" rx="10" fill={u("cloth")} />
+      <path d="M87 27 H115" {...line} strokeWidth={6} />
+      <circle cx="101" cy="72" r="24" fill="#dcebe8" />
+      {person(u, 101, 70, 0.42)}
+      <path d="M80 112 H122 M88 124 H114" {...line} stroke="#b5c3c9" />
+      <circle cx="101" cy="148" r="14" fill={u("teal")} />
+      <path d="M95 143 C94 151 100 156 108 154" {...line} stroke="#fff" />
+      <m.path d="M152 66 C164 82 164 100 152 116 M168 52 C188 76 188 106 168 130" {...thread} />
+      <m.path d="M50 66 C38 82 38 100 50 116 M34 52 C14 76 14 106 34 130" {...thread} />
     </>
   ),
   hospital: (
     <>
-      <rect x="40" y="58" width="120" height="118" rx="10" fill={c.coral} />
-      <circle cx="100" cy="52" r="30" fill={c.white} />
-      <path d="M100 37 V67 M85 52 H115" stroke={c.coral} strokeWidth="10" strokeLinecap="round" />
-      <path d="M58 98 h20 v22 h-20z M122 98 h20 v22 h-20z" fill={c.butter} />
-      <path d="M82 176 V146 A18 18 0 0 1 118 146 V176 Z" fill={c.night} />
-      <motion.path d="M10 176 H190" {...thread} />
+      <Floor u={u} />
+      <rect x="66" y="34" width="68" height="142" fill={u("wall")} stroke="#aebdc4" strokeWidth="1.5" />
+      <rect x="18" y="84" width="48" height="92" fill={u("wall")} stroke="#aebdc4" strokeWidth="1.5" />
+      <rect x="134" y="84" width="48" height="92" fill={u("wall")} stroke="#aebdc4" strokeWidth="1.5" />
+      <path d="M24 100 H60 M24 120 H60 M24 140 H60 M140 100 H176 M140 120 H176 M140 140 H176 M74 80 H126 M74 100 H126 M74 120 H126" stroke={u("glass")} strokeWidth="9" />
+      <path d="M100 42 V66 M88 54 H112" stroke={c.leaf} strokeWidth="7" />
+      <path d="M70 142 H130 L124 134 H76 Z" fill={u("teal")} />
+      <rect x="84" y="144" width="32" height="32" fill={u("glass")} />
+      <path d="M100 144 V176" stroke="#fff" strokeWidth="2" />
+      <m.path d="M10 177 H190" {...thread} />
     </>
   ),
   decide: (
     <>
-      <circle cx="100" cy="56" r="34" fill={c.skin} />
-      <path d="M64 56 C58 18 84 10 104 14 C132 14 142 32 136 58 C128 40 112 36 98 38 C82 38 70 44 64 56 Z" fill={c.night} />
-      <path d="M36 180 C36 126 64 104 100 104 S164 126 164 180 Z" fill={c.leaf} />
-      <motion.path d="M100 128 C84 110 62 130 78 148 L100 168 L122 148 C138 130 116 110 100 128 Z" {...thread} />
+      <Floor u={u} />
+      {person(u, 100, 70, 1.05)}
+      <circle cx="154" cy="134" r="28" fill="#fff" stroke="#c3ced3" strokeWidth="1.5" />
+      <m.path d="M154 148 C130 132 140 114 154 126 C168 114 178 132 154 148 Z" {...thread} strokeWidth={5} />
     </>
   ),
   network: (
     <>
-      <motion.path d="M46 100 C80 100 90 40 130 40 M46 100 H130 M46 100 C80 100 90 160 130 160" {...thread} />
-      <circle cx="40" cy="100" r="26" fill={c.coral} />
-      <path d="M30 100 L38 108 L52 92" {...line} stroke={c.white} />
-      <MiniHospital x={132} y={8} fill={c.leaf} /><MiniHospital x={132} y={72} fill={c.coral} /><MiniHospital x={132} y={136} fill={c.leaf} />
+      <m.path d="M46 100 C80 100 90 40 130 40 M46 100 H130 M46 100 C80 100 90 160 130 160" {...thread} strokeWidth={4} />
+      <circle cx="40" cy="100" r="28" fill={u("cloth")} stroke="#c3ced3" strokeWidth="1.5" />
+      {person(u, 40, 96, 0.4)}
+      <MiniHospital x={132} y={8} u={u} /><MiniHospital x={132} y={72} u={u} /><MiniHospital x={132} y={136} u={u} />
     </>
   ),
   calendar: (
     <>
-      <rect x="28" y="36" width="144" height="136" rx="14" fill={c.white} />
-      <path d="M28 76 V50 A14 14 0 0 1 42 36 H158 A14 14 0 0 1 172 50 V76 Z" fill={c.coral} />
-      <path d="M66 24 V48 M134 24 V48" {...line} strokeWidth={9} />
-      <path d="M58 100 h.1 M86 100 h.1 M114 100 h.1 M142 100 h.1 M58 124 h.1 M86 124 h.1 M142 124 h.1 M58 148 h.1 M86 148 h.1 M114 148 h.1" stroke={c.sage} strokeWidth="14" strokeLinecap="round" />
-      <motion.path d="M114 106 C134 104 136 142 114 142 C94 142 94 106 118 104" {...thread} />
+      <Floor u={u} />
+      <rect x="26" y="36" width="148" height="138" rx="12" fill={u("cloth")} stroke="#c3ced3" strokeWidth="1.5" />
+      <path d="M26 72 V48 A12 12 0 0 1 38 36 H162 A12 12 0 0 1 174 48 V72 Z" fill={u("teal")} />
+      <path d="M64 26 V48 M136 26 V48" stroke={u("steel")} strokeWidth="8" strokeLinecap="round" />
+      {Array.from({ length: 15 }, (_, i) => <rect key={i} x={40 + (i % 5) * 26} y={84 + Math.floor(i / 5) * 28} width="18" height="18" rx="4" fill="#dfe7ea" />)}
+      <m.path d="M101 103 C118 101 120 129 101 129 C83 129 83 103 105 101" {...thread} strokeWidth={4} />
     </>
   ),
   risk: (
     <>
-      <path d="M40 30 A12 12 0 0 1 52 18 H120 L156 54 V166 A12 12 0 0 1 144 178 H52 A12 12 0 0 1 40 166 Z" fill={c.white} />
-      <path d="M120 18 V54 H156 Z" fill={c.sage} />
-      <path d="M98 66 L138 134 H58 Z" fill={c.coral} stroke={c.coral} strokeWidth="10" strokeLinejoin="round" />
-      <path d="M98 88 V108 M98 124 h.1" {...line} stroke={c.white} strokeWidth={9} />
-      <motion.path d="M62 158 H134" {...thread} />
+      <Floor u={u} />
+      <path d="M40 28 A10 10 0 0 1 50 18 H122 L158 54 V168 A10 10 0 0 1 148 178 H50 A10 10 0 0 1 40 168 Z" fill={u("cloth")} stroke="#c3ced3" strokeWidth="1.5" />
+      <path d="M122 18 V54 H158 Z" fill="#cdd9de" />
+      <path d="M56 44 H104 M56 60 H94 M56 140 H142" {...line} stroke="#a9b9c0" />
+      <path d="M99 74 L130 126 H68 Z" fill="#c9604f" stroke="#c9604f" strokeWidth="8" strokeLinejoin="round" />
+      <path d="M99 91 V108 M99 119 h.1" {...line} stroke="#fff" strokeWidth={6} />
+      <m.path d="M56 158 H142" {...thread} strokeWidth={4} />
     </>
   ),
   chat: (
     <>
-      <path d="M22 30 H124 A16 16 0 0 1 140 46 V88 A16 16 0 0 1 124 104 H66 L38 130 V104 H22 A16 16 0 0 1 6 88 V46 A16 16 0 0 1 22 30 Z" fill={c.leaf} />
-      <path d="M44 67 h.1 M73 67 h.1 M102 67 h.1" stroke={c.white} strokeWidth="14" strokeLinecap="round" />
-      <path d="M84 86 H178 A16 16 0 0 1 194 102 V142 A16 16 0 0 1 178 158 H172 V182 L146 158 H84 A16 16 0 0 1 68 142 V102 A16 16 0 0 1 84 86 Z" fill={c.white} />
-      <motion.path d="M92 122 C102 104 112 104 120 122 S140 140 148 122 S162 106 172 120" {...thread} />
+      <Floor u={u} />
+      <path d="M22 28 H126 A14 14 0 0 1 140 42 V88 A14 14 0 0 1 126 102 H66 L40 126 V102 H22 A14 14 0 0 1 8 88 V42 A14 14 0 0 1 22 28 Z" fill={u("teal")} />
+      <path d="M30 52 H116 M30 66 H100 M30 80 H80" {...line} stroke="#ffffff" opacity={0.7} />
+      <path d="M82 88 H178 A14 14 0 0 1 192 102 V146 A14 14 0 0 1 178 160 H170 V180 L146 160 H82 A14 14 0 0 1 68 146 V102 A14 14 0 0 1 82 88 Z" fill={u("cloth")} stroke="#c3ced3" strokeWidth="1.5" />
+      <m.path d="M86 126 H108 L116 108 L128 142 L138 118 L144 126 H174" {...thread} strokeWidth={4} />
     </>
   ),
   question: (
     <>
-      <circle cx="100" cy="96" r="78" fill={c.leaf} />
-      <path d="M54 156 L46 190 L88 172 Z" fill={c.leaf} />
-      <motion.path d="M76 76 C76 44 126 44 126 78 C126 100 100 100 100 122" {...thread} strokeWidth={13} />
-      <circle cx="100" cy="146" r="8" fill={c.thread} />
+      <Floor u={u} />
+      <circle cx="100" cy="94" r="76" fill={u("teal")} />
+      <ellipse cx="80" cy="64" rx="36" ry="28" fill={u("light")} opacity={0.4} />
+      <m.path d="M76 74 C76 44 124 44 124 76 C124 98 100 98 100 120" {...thread} stroke="#fff" strokeWidth={11} />
+      <circle cx="100" cy="142" r="7" fill={c.thread} />
     </>
   ),
   bag: (
     <>
-      <path d="M72 62 V46 A16 16 0 0 1 88 30 H112 A16 16 0 0 1 128 46 V62" {...line} strokeWidth={10} />
-      <rect x="24" y="60" width="152" height="112" rx="16" fill={c.coral} />
-      <path d="M24 104 H176" stroke={c.white} strokeWidth="6" />
-      <circle cx="100" cy="104" r="24" fill={c.white} />
-      <motion.path d="M100 92 V116 M88 104 H112" {...thread} />
+      <Floor u={u} />
+      <path d="M72 62 V44 A14 14 0 0 1 86 30 H114 A14 14 0 0 1 128 44 V62" {...line} stroke="#4c5a66" strokeWidth={10} />
+      <rect x="22" y="58" width="156" height="118" rx="20" fill={u("navy")} />
+      <path d="M22 96 C70 108 130 108 178 96" stroke="#fff" strokeWidth="2" fill="none" opacity={0.35} />
+      <circle cx="100" cy="126" r="26" fill={u("cloth")} />
+      <path d="M100 112 V140 M86 126 H114" stroke={c.leaf} strokeWidth="9" />
+      <m.path d="M40 166 H160" {...thread} strokeWidth={3} strokeDasharray="none" />
     </>
   ),
   lock: (
     <>
-      <path d="M62 92 V62 A38 38 0 0 1 138 62 V92" {...line} stroke={c.sage} strokeWidth={16} />
-      <rect x="34" y="86" width="132" height="96" rx="18" fill={c.coral} />
-      <circle cx="100" cy="126" r="15" fill={c.night} />
-      <path d="M100 130 V156" {...line} strokeWidth={12} />
-      <motion.path d="M52 166 H148" {...thread} />
+      <Floor u={u} />
+      <path d="M64 92 V62 A36 36 0 0 1 136 62 V92" fill="none" stroke={u("steel")} strokeWidth={15} />
+      <rect x="38" y="86" width="124" height="92" rx="14" fill={u("teal")} />
+      <circle cx="100" cy="124" r="13" fill={c.night} />
+      <path d="M100 128 V150" {...line} strokeWidth={9} />
+      <m.path d="M52 165 H148" {...thread} strokeWidth={4} />
     </>
   ),
   layers: (
     <>
-      <path d="M10 60 C50 40 90 78 130 58 S180 56 190 60 V120 H10 Z" fill={c.skin} />
-      <path d="M10 96 C50 82 90 112 130 96 S180 92 190 96 V160 H10 Z" fill={c.butter} />
-      <path d="M10 136 C50 126 90 146 130 136 S180 132 190 136 V172 H10 Z" fill={c.coral} />
-      <motion.path d="M100 20 V166" {...thread} strokeDasharray="none" />
+      <path d="M10 58 C50 40 90 76 130 58 S180 54 190 58 V100 H10 Z" fill={u("skin")} />
+      <path d="M10 76 C50 60 90 94 130 76 S180 72 190 76 V130 H10 Z" fill={u("dermis")} />
+      <path d="M10 112 C50 98 90 128 130 112 S180 108 190 112 V150 H10 Z" fill="#f7dc8e" />
+      {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={18 + i * 15} cy={132 + (i % 3) * 5} r="9" fill={u("fat")} />)}
+      <path d="M10 148 C50 138 90 160 130 148 S180 144 190 148 V180 H10 Z" fill={u("muscle")} />
+      <path d="M14 164 C60 152 110 176 186 160" {...line} stroke="#f2b3a8" strokeWidth={2} />
+      <m.path d="M100 24 V168" {...thread} strokeDasharray="none" />
     </>
   ),
-};
+});
 
-export type SpotName = keyof typeof spots;
+export type SpotName = keyof ReturnType<typeof spots>;
+
+/** Gradient definitions plus the drawing, with ids that stay unique on the page. */
+function Drawing({ name }: { name: SpotName }) {
+  const id = `p${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  return <><Shades id={id} />{spots(paint(id))[name]}</>;
+}
 
 /** The same drawing placed inside a larger scene, which supplies the on/off state. */
 export function SpotGroup({ name, x, y, scale }: { name: SpotName; x: number; y: number; scale: number }) {
-  return <g transform={`translate(${x} ${y}) scale(${scale})`}>{spots[name]}</g>;
+  return <g transform={`translate(${x} ${y}) scale(${scale})`}><Drawing name={name} /></g>;
 }
 
 export function Spot({ name, className }: { name: SpotName; className?: string }) {
   return (
-    <motion.svg viewBox="0 0 200 200" className={className} aria-hidden initial="off" whileInView="on" viewport={{ once: true, amount: 0.6 }}>
-      {spots[name]}
-    </motion.svg>
+    <m.svg viewBox="0 0 200 200" className={className} aria-hidden initial="off" whileInView="on" viewport={{ once: true, amount: 0.6 }}>
+      <Drawing name={name} />
+    </m.svg>
   );
 }

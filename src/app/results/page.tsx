@@ -8,11 +8,14 @@ export const metadata: Metadata = { title: "Before and after" };
 export default function Results() {
   return (
     <>
-      <Hero title="Before and after" bleed art={<Compare fill slug="liposuction" label="Liposuction" />}>
-        <p className="text-mint">Drag across the picture to compare. It shows what an operation sets out to change, not a promise of your result.</p>
+      <Hero title="Before and after" plain art={<Compare fill slug="liposuction" label="Liposuction" />}>
+        <p>Drag across the picture to compare. It shows what an operation sets out to change, not a promise of your result.</p>
         <div className="hero-actions"><a href="#all" className="btn btn-solid">Compare every surgery</a></div>
       </Hero>
-      <div id="all" className="wrap section"><ResultsGrid /></div>
+      <div id="all" className="wrap section">
+        <h2 className="mb-10">Every surgery, side by side</h2>
+        <ResultsGrid />
+      </div>
     </>
   );
 }

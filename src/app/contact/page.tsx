@@ -1,29 +1,24 @@
 import type { Metadata } from "next";
-import { Spot } from "@/components/art/Spot";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { HeroTitle } from "@/components/Hero";
+import { Photo } from "@/components/Photo";
 import { ContactOptions, hasContact } from "@/components/Sections";
 
 export const metadata: Metadata = { title: "Patient enquiry" };
 
-/** On large screens the form itself is the hero. On phones it follows the opening screen. */
+/** The form is the point of this page, so it sits beside the heading from the start. */
 export default function Contact() {
   return (
     <>
-      <section data-hero-lg className="on-dark bg-green text-white lg:grid lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-6 lg:px-[max(1.25rem,calc((100%-80rem)/2+1.25rem))] lg:py-6">
-        <div data-hero className="hero lg:!flex lg:!min-h-0 lg:self-stretch lg:justify-center">
-          <div className="hero-copy lg:!self-start lg:!p-0">
-            <HeroTitle title="Patient enquiry" />
-            <div className="hero-body text-mint">
-              <p>Tell us which surgery you need and where. Ask for a call, or send the same details on WhatsApp.</p>
-              <p className="mt-3 text-base">In an emergency, go to the nearest hospital or call 112.</p>
-              <div className="hero-actions lg:hidden"><a href="#form" className="btn btn-solid">Fill in the form</a></div>
-            </div>
-          </div>
-          <div className="hero-art lg:!mx-0 lg:mt-6 lg:!min-h-0 lg:max-h-64"><div><Spot name="chat" className="h-full w-full lg:w-auto" /></div></div>
+      <section data-hero-lg className="bg-porcelain">
+        <div className="wrap grid gap-10 py-10 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:py-14">
+        <div className="flex flex-col">
+          <HeroTitle title="Patient enquiry" />
+          <p className="mt-5 max-w-md text-xl text-quiet">Tell us which surgery you need and where. Ask for a call, or send the same details on WhatsApp.</p>
+          <p className="mt-3 text-quiet">In an emergency, go to the nearest hospital or call 112.</p>
+          <div className="relative mt-8 min-h-64 flex-1 max-lg:hidden"><Photo name="contact" alt="A receptionist answering a call" sizes="(min-width: 1024px) 40vw, 1px" /></div>
         </div>
-        <div id="form" className="px-5 pb-12 lg:p-0">
-          <div className="rounded-3xl bg-white p-6 text-night sm:p-8"><EnquiryForm /></div>
+        <div id="form" className="panel border-t-4 border-t-leaf p-5 shadow-lift sm:p-10"><EnquiryForm /></div>
         </div>
       </section>
       {hasContact && <div className="wrap section"><h2 className="mb-8">Other ways to reach us</h2><ContactOptions /></div>}
