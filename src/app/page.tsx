@@ -48,7 +48,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section bg-porcelain">
+      <section id="leave" className="section bg-porcelain">
         <div className="wrap">
           <Heading title="Plan your time off" intro="Pick a surgery and a date to see when you could be back at work." />
           <LeavePlanner />
